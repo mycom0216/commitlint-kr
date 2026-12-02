@@ -40,7 +40,7 @@ src/commitlint_kr/  config · parser · rules · report · cli
 samples/            샘플 메시지, git log, 예제 설정
 hooks/              commit-msg 예시
 tests/              unittest 36개
-docs/               분석서·명세서·일정표·포트폴리오·순서도
+docs/               분석서·명세서·일정표·포트폴리오·순서도·데이터정의서
 ```
 
 ## 한계
