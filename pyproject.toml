@@ -1,0 +1,12 @@
+[project]
+name = "commitlint-kr"
+version = "0.1.0"
+description = "CommitLint-KR - 한국어 커밋 메시지 컨벤션 린터 (Conventional Commits, 표준 라이브러리만)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+commitlint-kr = "commitlint_kr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

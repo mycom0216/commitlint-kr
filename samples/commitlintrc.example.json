@@ -1,0 +1,11 @@
+{
+  "types": ["feat", "fix", "docs", "refactor", "test", "chore"],
+  "max_header_length": 40,
+  "max_body_line_length": 72,
+  "require_scope": true,
+  "require_issue_for_fix": true,
+  "no_emoji": true,
+  "lowercase_subject": true,
+  "allow_trailing_period": false,
+  "ignore_merge": true
+}

@@ -1,0 +1,32 @@
+commit 9f1c2a7d3b5e4a6f8c0d1e2f3a4b5c6d7e8f9a0b
+Author: 김개발 <dev@example.com>
+Date:   Mon Dec 1 10:00:00 2026 +0900
+
+    feat(order): 주문 취소 API 추가
+
+    취소 가능 상태(결제 전, 배송 전)에서만 허용한다.
+
+commit 8e0b1a6c2d4f3a5b7c9d0e1f2a3b4c5d6e7f8a9b
+Author: 김개발 <dev@example.com>
+Date:   Sun Nov 30 18:20:00 2026 +0900
+
+    fix: 장바구니 합계 오류 수정 #42
+
+commit 7d9a0f5b1c3e2f4a6b8c9d0e1f2a3b4c5d6e7f8a
+Author: 이운영 <ops@example.com>
+Date:   Sun Nov 30 09:10:00 2026 +0900
+
+    Update README
+
+commit 6c8f9e4a0b2d1e3f5a7b8c9d0e1f2a3b4c5d6e7f
+Merge: 1111111 2222222
+Author: 이운영 <ops@example.com>
+Date:   Sat Nov 29 20:00:00 2026 +0900
+
+    Merge branch 'feature/payment' into main
+
+commit 5b7e8d3f9a1c0d2e4f6a7b8c9d0e1f2a3b4c5d6e
+Author: 박테스트 <qa@example.com>
+Date:   Sat Nov 29 11:30:00 2026 +0900
+
+    test(payment): 환불 실패 케이스 추가.
