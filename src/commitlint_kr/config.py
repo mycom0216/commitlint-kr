@@ -23,6 +23,7 @@ class ConfigError(ValueError):
     """설정 파일이 잘못되었을 때."""
 
 
+# 기본 정책 사전에 사용자 설정을 겹쳐 씌운다. 모르는 설정명과 값 타입을 미리 거절해야 오타나 잘못된 설정이 기본값으로 조용히 작동하는 일을 막을 수 있다.
 def _validate(user: dict) -> dict:
     unknown = sorted(set(user) - set(DEFAULTS))
     if unknown:

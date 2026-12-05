@@ -61,6 +61,7 @@ def check_message(msg: Message, cfg: dict) -> list[Finding]:
         add("CK001", "error", "메시지가 비어 있습니다")
         return out
 
+    # 먼저 구조를 쪼갠 뒤 type, scope, 콜론 뒤 공백, 주제를 따로 검사한다. 형식 정규식이 실패해도 길이와 마침표 같은 독립 규칙은 아래에서 계속 확인한다.
     m = HEADER_RE.match(h)
     subject = h
     if not m:
@@ -94,6 +95,7 @@ def check_message(msg: Message, cfg: dict) -> list[Finding]:
         add("CK004", "error", "제목 끝에 마침표를 쓰지 않습니다")
 
     body = msg.body
+    # 본문에 글자가 있을 때만 제목과 본문의 구분 줄을 검사한다. 빈 본문은 허용하며, 실제 본문 오류에 표시할 줄은 제목 줄 뒤의 상대 위치로 계산한다.
     if any(l.strip() for l in body):
         if body and body[0].strip():
             add("CK008", "error", "제목과 본문 사이에 빈 줄이 필요합니다", hl + 1)

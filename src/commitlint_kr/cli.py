@@ -20,6 +20,7 @@ def _read(path: str) -> str:
         raise InputError(f"파일을 읽을 수 없습니다: {path} ({e})") from e
 
 
+# 파일·git log·표준입력을 Message 모델로 바꾸어 검사기에 전달한다. 명시한 입력원이 없을 때는 표준입력을 읽어 Git 훅이나 파이프에서도 사용할 수 있다.
 def collect_messages(files: list[str], git_log: str | None, use_stdin: bool, stdin) -> list[Message]:
     messages: list[Message] = []
     for f in files:

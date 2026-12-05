@@ -65,6 +65,7 @@ def to_markdown(results: list[Result]) -> str:
     return "\n".join(lines)
 
 
+# 발견 사항을 출력하는 형식과 CI 실패 조건은 분리되어 있다. none은 보고서만 남기고, 나머지는 하나라도 설정 심각도 이상이면 실패 여부를 참으로 돌려준다.
 def exceeds(results: list[Result], fail_on: str) -> bool:
     if fail_on == "none":
         return False

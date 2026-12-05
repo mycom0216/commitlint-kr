@@ -16,6 +16,7 @@ class Message:
     header_line: int = 1
 
 
+# 앞뒤 빈 줄은 제거하지만 제목과 본문 사이의 빈 줄까지 제거하지 않는다. 규칙 검사에서 구분 줄과 본문의 줄 위치를 사용할 수 있어야 하기 때문이다.
 def parse_text(text: str, source: str = "<input>") -> Message:
     """메시지 한 건. git 이 넣는 '#' 주석 줄은 제거하고 앞뒤 빈 줄은 다듬는다."""
     lines = [l.rstrip("\r") for l in text.replace("\r\n", "\n").split("\n")
@@ -32,6 +33,7 @@ def parse_text(text: str, source: str = "<input>") -> Message:
 _COMMIT_RE = re.compile(r"^commit [0-9a-fA-F]{7,40}\b")
 
 
+# 여러 메시지를 하나의 본문으로 검사하면 제목·본문 규칙을 커밋별로 판단할 수 없다. git-log 구획을 메시지 단위로 분리하고 결과의 소스에 커밋 정보를 붙인다.
 def parse_git_log(text: str, source: str = "git-log") -> list[Message]:
     """기본 형식의 `git log` 출력에서 커밋별 메시지를 뽑는다 (본문 4칸 들여쓰기 기준)."""
     lines = text.replace("\r\n", "\n").split("\n")
