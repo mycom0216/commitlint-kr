@@ -112,6 +112,7 @@ class TestRules(unittest.TestCase):
         self.assertEqual(rules_of('Revert "feat: 추가"'), set())
         self.assertIn("CK001", rules_of("Merge branch 'x' into main", ignore_merge=False))
 
+    # 메시지 편집기나 CI에서 고칠 위치를 바로 표시하려면 규칙 ID 외에 줄 위치도 보존해야 한다.
     def test_findings_have_line_numbers(self):
         findings = check_message(parse_text("feat: 추가\n본문\n" + "가" * 80), DEFAULTS)
         by_rule = {f.rule: f.line for f in findings}
@@ -203,6 +204,7 @@ class TestCli(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(text)["results"][0]["source"], "<stdin>")
 
+    # 여러 커밋을 입력하면 커밋과 이슈의 수가 다를 수 있다. 리포트에서 두 집계가 섞이지 않는지 검증한다.
     def test_git_log_summary_counts(self):
         code, text = self.run_cli("check", "--git-log", str(SAMPLES / "git-log.txt"),
                                   "--format", "json")
