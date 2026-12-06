@@ -48,6 +48,8 @@ def _is_auto_message(header: str) -> bool:
     return header.startswith("Merge ") or header.startswith('Revert "')
 
 
+# 파서는 커밋 메시지 구조를 나누고, 이 함수는 설정을 기준으로 구조에 어떤 규칙을 적용할지 판단합니다.
+# 메시지가 잘못 나뉜 문제인지, 올바르게 읽었지만 규칙에 어긋난 문제인지부터 구분하면 수정 위치가 보입니다.
 def check_message(msg: Message, cfg: dict) -> list[Finding]:
     out: list[Finding] = []
     h, hl = msg.header, msg.header_line
